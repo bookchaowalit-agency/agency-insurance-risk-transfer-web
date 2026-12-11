@@ -1,0 +1,25 @@
+/*
+ * Insurance & Risk Transfer visual world (violet / lilac / pink signal), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #201832;
+  --color-surface: #2c2145;
+  --color-fg: #f3efff;
+  --color-fg-muted: #c1b4d8;
+  --color-accent: #ec83d1;
+  --color-accent-fg: #201832;
+  --color-border: #5b4b7d;
+  --color-focus: #ec83d1;
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+  /* 2026-11-18 review: focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
+  --focus: #ec83d1;
+  --accent-text: #ec83d1;
+}
