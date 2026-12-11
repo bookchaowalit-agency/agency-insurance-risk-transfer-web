@@ -18,6 +18,17 @@
 - จอกว้าง: วางตาม grid มีป้ายแถวแนวตั้งด้านซ้าย; ≤900px เป็น 2 คอลัมน์; ≤650px เรียงคอลัมน์เดียวตามลำดับอ่าน (matrix ใน hero ยังเป็น 3×3)
 - CSS อยู่ใต้ `.matrix-page` ใน `app/globals.css` หน้า service ไม่เปลี่ยน
 
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+- **Mark**: a 3×3 matrix whose hot cell leaves along a transfer arrow, `components/site-mark.tsx` (also service pages, footer).
+- **Type**: headings and the brand switch to Noto Serif Thai (the other dark agency sites set sans).
+- **Header / footer**: the edge is drawn as a row of matrix cells. **Nav**: a segmented control on the panel, each segment with a heat dot (low → high). **Button**: pink cell with leaf corners (0 18px 0 18px); the readiness card and its link share the leaf corners.
+- **Headings**: the problem heading carries a five-step heat scale; cell codes sit in leaf-cornered tags.
+- **Hero artifact**: `components/transfer-tower.tsx` under the hero copy — a 5×5 likelihood × impact heat map whose hot cells flow to a transfer tower (RETENTION / PRIMARY / EXCESS / CAPITAL). No limits, premiums or insurers are shown. The 3×3 matrix nav stays the page overview.
+
 ## Signature artifact
 
 Future capability preview — not an insurer, broker or underwriter.

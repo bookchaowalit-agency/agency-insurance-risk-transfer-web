@@ -323,3 +323,80 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .matrix-link, .matrix-link:hover { transition: none; transform: none; }
 }
+
+/* Identity round 2 (2026-12-11): its own mark (a hot cell leaving the matrix), a segmented heat-dot nav, a
+   leaf-cornered pink button, serif headings (the other dark agency sites set sans), the problem heading with a
+   five-step heat scale, and a heat map → transfer tower drawing in the hero. Replaces the shared round number
+   badge, nav and heading style. */
+.site-shell.matrix-page { --display: var(--serif); }
+.site-mark { display: inline-flex; flex: none; }
+.site-mark svg { display: block; width: 46px; height: 46px; }
+.site-mark-sm svg { width: 26px; height: 26px; }
+.mk-cell { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.mk-hot { fill: var(--accent); }
+.mk-arrow { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pseo-header .site-mark svg { width: 40px; height: 40px; }
+
+/* Header: brand in serif, the bottom edge drawn as a row of matrix cells. */
+.matrix-page .site-header { position: relative; padding-bottom: 26px; border-bottom: 0; }
+.matrix-page .site-header::after { position: absolute; right: clamp(18px, 5vw, 76px); bottom: 0; left: clamp(18px, 5vw, 76px); height: 8px; background: repeating-linear-gradient(90deg, var(--line) 0 22px, transparent 22px 26px); content: ''; }
+.matrix-page .brand strong { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.matrix-segnav { gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.matrix-page .matrix-segnav a { gap: 9px; padding: 0 14px; color: var(--ink); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.matrix-page .matrix-segnav a:hover { color: var(--inverse-ink); background: var(--accent); }
+.matrix-segnav i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.matrix-segnav .seg-h1 { background: var(--line); }
+.matrix-segnav .seg-h2 { background: color-mix(in srgb, var(--accent) 55%, var(--panel)); }
+.matrix-segnav .seg-h3 { background: var(--accent); }
+.matrix-segnav a:hover i { background: var(--inverse-ink); }
+
+/* Button: a pink cell with leaf corners. */
+.matrix-page .primary-link { gap: 14px; min-height: 52px; padding: 0 24px; color: var(--inverse-ink); background: var(--accent); border: 0; border-radius: 0 18px 0 18px; font-weight: 700; text-decoration: none; }
+.matrix-page .primary-link:hover { color: var(--accent); background: var(--inverse-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.matrix-page .readiness-note { border-radius: 0 18px 0 18px; }
+.matrix-page .readiness-note .readiness-link { padding: 0 16px; border-radius: 0 12px 0 12px; color: var(--inverse); background: var(--inverse-ink); text-decoration: none; }
+
+/* Headings: serif; the problem heading carries a five-step heat scale. */
+.matrix-page .matrix-tile h2, .matrix-page .matrix-hero h1 { font-family: var(--serif); font-weight: 700; }
+.matrix-heat-head { display: flex; flex-direction: column; gap: 12px; }
+.heat-scale { display: inline-flex; gap: 4px; }
+.heat-scale i { display: block; width: 26px; height: 10px; border-radius: 2px; background: var(--accent); }
+.heat-scale i:nth-child(1) { background: var(--line); }
+.heat-scale i:nth-child(2) { background: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.heat-scale i:nth-child(3) { background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.heat-scale i:nth-child(4) { background: color-mix(in srgb, var(--accent) 80%, var(--line)); }
+.matrix-page .matrix-tag { display: inline-block; padding: 3px 8px; border: 1px solid currentColor; border-radius: 0 8px 0 8px; }
+
+/* Hero drawing: heat map → transfer tower. */
+.tt-art { margin-top: 32px; padding: 16px 16px 8px; border: 1px solid var(--line); border-radius: 0 22px 0 22px; background: var(--panel); }
+.tt-art svg { display: block; width: 100%; height: auto; }
+.tt-axis { fill: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.tt-cell { stroke: none; }
+.tt-h0 { fill: color-mix(in srgb, var(--line) 70%, var(--panel)); }
+.tt-h1 { fill: color-mix(in srgb, var(--accent) 25%, var(--line)); }
+.tt-h2 { fill: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.tt-h3 { fill: color-mix(in srgb, var(--accent) 75%, var(--line)); }
+.tt-h4 { fill: var(--accent); }
+.tt-dot { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+.tt-flow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; }
+.tt-head { fill: none; stroke: var(--accent); stroke-width: 2; }
+.tt-layer { stroke: var(--accent); stroke-width: 1.5; }
+.tt-l1 { fill: transparent; stroke: var(--muted); stroke-dasharray: 5 4; }
+.tt-l2 { fill: color-mix(in srgb, var(--accent) 30%, var(--panel)); }
+.tt-l3 { fill: color-mix(in srgb, var(--accent) 70%, var(--panel)); }
+.tt-l4 { fill: var(--accent); }
+.tt-ltext { fill: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.tt-ltext.tt-dark { fill: var(--inverse-ink); }
+.tt-brace { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+
+/* Footer: a cell row on top, the mark beside the name. */
+.matrix-page .matrix-footer { position: relative; padding-top: 30px; border-top: 0; }
+.matrix-page .matrix-footer::before { position: absolute; top: 0; right: 0; left: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--line) 0 22px, transparent 22px 26px); content: ''; }
+.matrix-footer-name { display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 650px) {
+  .matrix-segnav { margin-left: 0; }
+  .matrix-page .matrix-segnav a { padding: 0 10px; }
+  .tt-art { padding: 10px 8px 4px; }
+}
+.matrix-board .flow-section .matrix-tag { align-self: flex-start; }
