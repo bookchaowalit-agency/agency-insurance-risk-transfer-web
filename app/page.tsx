@@ -8,8 +8,6 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
-import { SiteMark } from '@/components/site-mark';
-import { TransferTower } from '@/components/transfer-tower';
 
 // Page structure: matrix-led. The hero artifact grows into a 3×3 risk matrix that is the page's overview and
 // navigation; below, every content piece is a cell placed on the same grid (rows EXPOSURE / CAPITAL / TRANSFER,
@@ -67,10 +65,10 @@ export default function HomePage() {
     <div className={`site-shell archetype-${site.design.archetype} matrix-page`} data-site={site.slug}>
       <header className="site-header">
         <a className="brand" href="#top">
-          <SiteMark />
+          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <nav aria-label="เมนูหลัก" className="matrix-segnav"><a href="#offer"><i aria-hidden="true" className="seg-h1" />ขอบเขต</a><a href="#readiness"><i aria-hidden="true" className="seg-h2" />ความพร้อม</a><Link href={servicePath}><i aria-hidden="true" className="seg-h3" />บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก"><a href="#scope">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="site-main matrix-main">
@@ -85,7 +83,6 @@ export default function HomePage() {
             {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
             <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
-            <TransferTower />
           </div>
           <div className="matrix-hero-art">
             <MatrixNav />
@@ -103,7 +100,7 @@ export default function HomePage() {
           </Tile>
 
           <Tile id="problem" labelledBy="problem-title">
-            <h2 id="problem-title" className="matrix-heat-head"><span className="heat-scale" aria-hidden="true"><i /><i /><i /><i /><i /></span>โจทย์ที่ต้องทำให้เห็นชัด</h2>
+            <h2 id="problem-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
             <p className="matrix-text">{site.problem}</p>
           </Tile>
 
@@ -140,7 +137,7 @@ export default function HomePage() {
           </Tile>
         </div>
 
-        <footer className="site-footer matrix-footer"><span className="matrix-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer matrix-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );
