@@ -237,3 +237,93 @@ a { color: inherit; }
   .flow-section { padding: 67px 0; }
   .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
 }
+
+/* Page structure (2026-12-11): matrix-led. A 3×3 risk matrix (rows EXPOSURE / CAPITAL / TRANSFER, columns 1-3) is
+   the hero, overview and navigation; the content sits as cells on the same grid below. Scoped to .matrix-page so
+   the pSEO pages keep their own layout. */
+.matrix-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .95fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+.matrix-hero > * { min-width: 0; }
+.matrix-hero h1 { max-width: 760px; margin: 0; font-family: var(--display); font-size: clamp(34px, 4.2vw, 60px); font-weight: 600; letter-spacing: normal; line-height: 1.3; overflow-wrap: anywhere; }
+.matrix-hero .hero-thesis { margin-top: 24px; }
+.matrix-nav { display: grid; grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-template-rows: 30px repeat(3, minmax(96px, auto)); gap: 8px; }
+.matrix-axis { display: grid; place-items: center; color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.matrix-axis-row, .matrix-gutter { position: relative; }
+.matrix-axis-row .matrix-turn, .matrix-gutter .matrix-turn { position: absolute; top: 50%; left: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(-90deg); }
+.matrix-nav .matrix-axis-row-1 { grid-area: 2 / 1; }
+.matrix-nav .matrix-axis-row-2 { grid-area: 3 / 1; }
+.matrix-nav .matrix-axis-row-3 { grid-area: 4 / 1; }
+.matrix-link { display: flex; min-width: 0; min-height: 44px; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); text-decoration: none; transition: border-color .15s, transform .15s; }
+.matrix-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.matrix-link .matrix-code { color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.matrix-link .matrix-label { font-size: 15px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.matrix-link.is-hot { color: var(--inverse-ink); background: var(--accent); border-color: var(--accent); }
+.matrix-link.is-hot .matrix-code { color: var(--inverse-ink); }
+.matrix-nav .matrix-a1 { grid-area: 2 / 2; }
+.matrix-nav .matrix-a2 { grid-area: 2 / 3; }
+.matrix-nav .matrix-a3 { grid-area: 2 / 4; }
+.matrix-nav .matrix-b1 { grid-area: 3 / 2; }
+.matrix-nav .matrix-b2 { grid-area: 3 / 3; }
+.matrix-nav .matrix-b3 { grid-area: 3 / 4; }
+.matrix-nav .matrix-c1 { grid-area: 4 / 2 / 5 / 4; }
+.matrix-nav .matrix-c3 { grid-area: 4 / 4; }
+.matrix-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 18px 0 0 38px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; }
+.matrix-legend span { color: var(--muted); }
+.matrix-hero-art .artifact-caption { max-width: none; margin: 10px 0 0 38px; }
+.matrix-board { display: grid; grid-template-columns: 30px repeat(3, minmax(0, 1fr)); gap: 12px; padding: clamp(56px, 7vw, 104px) 0; }
+.matrix-gutter { display: grid; place-items: center; color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; border-left: 1px solid var(--line); }
+.matrix-gutter-1 { grid-area: 1 / 1; }
+.matrix-gutter-2 { grid-area: 2 / 1; }
+.matrix-gutter-3 { grid-area: 3 / 1; }
+.matrix-tile { min-width: 0; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 24px; }
+.matrix-board .matrix-a1 { grid-area: 1 / 2; }
+.matrix-board .matrix-a2 { grid-area: 1 / 3; }
+.matrix-board .matrix-a3 { grid-area: 1 / 4; }
+.matrix-board .matrix-b1 { grid-area: 2 / 2; }
+.matrix-board .matrix-b2 { grid-area: 2 / 3; }
+.matrix-board .matrix-b3 { grid-area: 2 / 4; }
+.matrix-board .matrix-c1 { grid-area: 3 / 2 / 4 / 4; }
+.matrix-board .matrix-c3 { grid-area: 3 / 4; }
+.matrix-tag { margin: 0 0 18px; color: var(--accent-text); font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.matrix-tile h2 { margin: 0; font-family: var(--display); font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; letter-spacing: normal; line-height: 1.4; overflow-wrap: anywhere; }
+.matrix-label-line { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.matrix-label-line + h2, .matrix-label-line + .matrix-value, .matrix-label-line + .matrix-text, .matrix-label-line + .matrix-scope { margin-top: 10px; }
+.matrix-value { margin: 0; font-family: var(--display); font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.matrix-text { margin: 14px 0 0; color: var(--ink); font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+.matrix-scope { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.matrix-scope li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.matrix-scope li::before { flex: none; width: 10px; height: 10px; border: 1px solid var(--accent); content: ''; }
+.matrix-tile.is-hot { color: var(--inverse-ink); background: var(--accent); border-color: var(--accent); }
+.matrix-tile.is-hot .matrix-tag, .matrix-tile.is-hot .matrix-label-line, .matrix-tile.is-hot .matrix-text { color: var(--inverse-ink); }
+.matrix-board .flow-section.is-hot { display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 2.4vw, 32px); color: var(--ink); background: var(--panel); border: 2px solid var(--accent); }
+.matrix-board .flow-section.is-hot .matrix-tag { margin: 0; color: var(--accent-text); }
+.matrix-board .flow-section h2 { font-size: clamp(24px, 2.4vw, 34px); }
+.matrix-readiness .readiness-note { margin-top: 20px; padding: 20px; }
+.matrix-readiness .readiness-note strong { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: normal; line-height: 1.4; }
+.matrix-footer { margin-top: 0; }
+@media (max-width: 1100px) {
+  .matrix-hero { grid-template-columns: 1fr; }
+  .matrix-hero-art { max-width: 640px; }
+}
+@media (max-width: 900px) {
+  .matrix-board { grid-template-columns: 1fr 1fr; }
+  .matrix-gutter { display: none; }
+  .matrix-board .matrix-tile { grid-area: auto; }
+  .matrix-board .matrix-a2, .matrix-board .matrix-a3, .matrix-board .matrix-c1, .matrix-board .matrix-c3 { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .matrix-hero { padding-top: 32px; }
+  .matrix-hero h1 { font-size: clamp(32px, 9vw, 46px); }
+  .matrix-nav { grid-template-columns: 22px repeat(3, minmax(0, 1fr)); grid-template-rows: 24px repeat(3, minmax(84px, auto)); gap: 6px; }
+  .matrix-link { padding: 10px 7px; gap: 6px; }
+  .matrix-link .matrix-label { font-size: 13px; }
+  .matrix-legend, .matrix-hero-art .artifact-caption { margin-left: 0; }
+  .matrix-board { grid-template-columns: 1fr; padding: 48px 0; }
+  .matrix-board .matrix-tile { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix-link, .matrix-link:hover { transition: none; transform: none; }
+}
+/* The diagram turns vertical when its own box is under 600px (e.g. the 2-column flow cell at ~1000px), so size it by
+   that box, not the viewport: the vertical layout needs the package's 520px height or the moving icon covers nodes. */
+.site-shell .flow-section .fd { container-type: inline-size; }
+@container (max-width: 599.98px) { .site-shell .flow-section .fd-fig { height: 520px; } }
