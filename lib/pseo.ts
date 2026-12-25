@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "risk-transfer-readiness-map",
-  "name": "Risk-data and transfer readiness map (future)",
-  "title": "Risk-Transfer Readiness Map สำหรับความเสี่ยงที่ต้องจัดโครงสร้าง",
-  "description": "วาง data, exposure และ partner handoff สำหรับงานที่ต้องใช้ผู้มีใบอนุญาต",
-  "intent": "ต้องการทำให้ exposure และ risk data พร้อมสำหรับการเลือกวิธีรับหรือโอนความเสี่ยง",
-  "buyer": "Risk owner, broker, insurer และ capital partner",
-  "context": "เป็น future capability สำหรับ readiness และ data map ไม่ใช่ผู้รับประกัน นายหน้า หรือผู้ให้คำแนะนำด้านการลงทุน",
+  "name": "แผนเตรียมข้อมูลความเสี่ยงก่อนโอน (แผนในอนาคต)",
+  "title": "แผนเตรียมข้อมูลความเสี่ยง ก่อนเลือกว่าจะรับไว้เองหรือโอนออก",
+  "description": "จัดข้อมูลความเสี่ยงและงานส่งต่อให้พันธมิตร สำหรับงานที่ต้องใช้ผู้มีใบอนุญาต",
+  "intent": "ต้องการจัดข้อมูลความเสี่ยงให้พร้อมเลือกว่าจะรับไว้เองหรือโอนออก",
+  "buyer": "เจ้าของความเสี่ยง นายหน้า บริษัทประกัน และผู้ให้ทุน",
+  "context": "เป็นบริการที่วางแผนไว้ในอนาคต ไม่ใช่ผู้รับประกัน นายหน้า หรือผู้ให้คำแนะนำด้านการลงทุน",
   "workflow": [
-    "กำหนด risk event, exposure และ decision owner",
-    "ตรวจ data quality, uncertainty และ evidence ที่ใช้ได้",
-    "ทำ transfer option และ qualified-partner question map",
-    "ส่ง readiness pack ให้ risk owner, broker หรือ insurer ตรวจ"
+    "กำหนดเหตุการณ์ที่เสี่ยง สิ่งที่อาจเสียหาย และคนตัดสินใจ",
+    "ตรวจว่าข้อมูลดีพอไหม ยังไม่รู้อะไร และมีหลักฐานอะไรใช้ได้",
+    "ทำรายการทางเลือกในการโอน และคำถามที่ต้องถามพันธมิตรที่มีคุณสมบัติ",
+    "ส่งชุดข้อมูลให้เจ้าของความเสี่ยง นายหน้า หรือบริษัทประกันตรวจ"
   ],
   "deliverables": [
-    "exposure/data boundary",
-    "risk evidence และ uncertainty register",
-    "partner handoff brief",
-    "review cadence และ decision record"
+    "ขอบเขตข้อมูลและสิ่งที่อาจเสียหาย",
+    "ทะเบียนหลักฐานและเรื่องที่ยังไม่แน่ใจ",
+    "สรุปสำหรับส่งต่อให้พันธมิตร",
+    "รอบทบทวนและบันทึกการตัดสินใจ"
   ],
   "evidence": [
-    "ไม่อ้าง premium, coverage, claim outcome หรือใบอนุญาต",
-    "ไม่รับข้อมูล policy หรือ personal risk ผ่าน public website",
-    "การจัดจำหน่ายและคำแนะนำที่ regulated ต้องส่งต่อผู้มีใบอนุญาต"
+    "ไม่อ้างเบี้ยประกัน ความคุ้มครอง ผลการเคลม หรือใบอนุญาต",
+    "ไม่รับข้อมูลกรมธรรม์หรือข้อมูลความเสี่ยงส่วนบุคคลผ่านเว็บสาธารณะ",
+    "การขายและคำแนะนำที่มีกฎกำกับ ต้องส่งต่อให้ผู้มีใบอนุญาต"
   ],
-  "readiness": "ต้องมี risk-transfer lead, licensed reviewer/partner, data consent และ retention boundary ก่อนเปิด inquiry",
+  "readiness": "ก่อนเปิดรับงาน ต้องมีผู้นำด้านการโอนความเสี่ยง ผู้ตรวจหรือพันธมิตรที่มีใบอนุญาต ความยินยอมให้ใช้ข้อมูล และกติกาการเก็บรักษาข้อมูล",
   "agencySlug": "insurance-risk-transfer",
   "agencyName": "Insurance & Risk Transfer",
   "agencyThaiName": "ประกันภัยและการโอนความเสี่ยง",
