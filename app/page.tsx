@@ -21,10 +21,10 @@ const cells: readonly Cell[] = [
   { code: 'A1', id: 'brief', label: 'สำหรับใคร', area: 'a1' },
   { code: 'A2', id: 'problem', label: 'โจทย์', area: 'a2' },
   { code: 'A3', id: 'offer', label: 'เริ่มจาก', area: 'a3', hot: true },
-  { code: 'B1', id: 'scope', label: 'ขอบเขตตั้งต้น', area: 'b1' },
-  { code: 'B2', id: 'asset', label: 'สิ่งที่ต้อง build', area: 'b2', hot: true },
-  { code: 'B3', id: 'fit', label: 'fit ตอนนี้', area: 'b3' },
-  { code: 'C1–C2', id: 'flow', label: 'ขั้นตอนทำงาน', area: 'c1', hot: true },
+  { code: 'B1', id: 'scope', label: 'เรื่องที่ครอบคลุม', area: 'b1' },
+  { code: 'B2', id: 'asset', label: 'สิ่งที่จะได้', area: 'b2', hot: true },
+  { code: 'B3', id: 'fit', label: 'ตอนนี้', area: 'b3' },
+  { code: 'C1–C2', id: 'flow', label: 'เริ่มอย่างไร', area: 'c1', hot: true },
   { code: 'C3', id: 'readiness', label: 'สถานะ', area: 'c3' },
 ];
 
@@ -81,13 +81,21 @@ export default function HomePage() {
               {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
             </div>
             {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
-            {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+            {locked ? <p className="locked-note"><LangText text={site.fit} /></p> : null}
+            <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="matrix-hero-art">
             <MatrixNav />
-            <p className="matrix-legend" aria-hidden="true"><strong>EXPOSURE / CAPITAL / TRANSFER</strong><span>DATA BEFORE STRUCTURE</span></p>
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+            <div className="matrix-sample">
+              <p><strong>ตัวอย่างสมมติ: น้ำท่วมโกดังสินค้า</strong></p>
+              <dl>
+                <div><dt>อาจรับไว้เอง</dt><dd>ความเสียหายเล็กน้อยที่ซ่อมได้จากงบประจำ</dd></div>
+                <div><dt>อาจโอนออก</dt><dd>ความเสียหายใหญ่ที่กระทบเงินสดของกิจการ</dd></div>
+                <div><dt>ต้องรู้ก่อน</dt><dd>ประวัติน้ำท่วม และมูลค่าสินค้าที่เก็บไว้</dd></div>
+              </dl>
+              <p className="matrix-sample-note">ไม่ใช่คำแนะนำด้านประกัน การตัดสินใจจริงต้องให้ผู้มีใบอนุญาตดู</p>
+            </div>
+            <p className="artifact-caption"><LangText text={site.design.artifactCaption} /></p>
           </div>
         </section>
 
@@ -100,8 +108,8 @@ export default function HomePage() {
           </Tile>
 
           <Tile id="problem" labelledBy="problem-title">
-            <h2 id="problem-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
-            <p className="matrix-text">{site.problem}</p>
+            <h2 id="problem-title">โจทย์ของคุณ</h2>
+            <p className="matrix-text"><LangText text={site.problem} /></p>
           </Tile>
 
           <Tile id="offer" labelledBy="offer-title">
@@ -111,33 +119,33 @@ export default function HomePage() {
           </Tile>
 
           <Tile id="scope">
-            <p className="matrix-label-line">ขอบเขตตั้งต้น</p>
-            <ul className="matrix-scope">{site.scope.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
+            <p className="matrix-label-line">เรื่องที่ครอบคลุม</p>
+            <ul className="matrix-scope">{site.scopeLabels.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
           </Tile>
 
           <Tile id="asset">
-            <p className="matrix-label-line">สิ่งที่ต้อง build</p>
-            <p className="matrix-value"><LangText text={site.asset} /></p>
+            <p className="matrix-label-line">สิ่งที่จะได้</p>
+            <p className="matrix-value"><LangText text={pseoService.deliverables.join(' · ')} /></p>
           </Tile>
 
           <Tile id="fit">
-            <p className="matrix-label-line">fit ตอนนี้</p>
+            <p className="matrix-label-line">ตอนนี้</p>
             <p className="matrix-text"><LangText text={site.fit} /></p>
           </Tile>
 
           <Tile id="flow" labelledBy="flow-title" className="flow-section">
-            <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+            <h2 id="flow-title">เริ่มอย่างไร</h2>
             <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
           </Tile>
 
           <Tile id="readiness" labelledBy="readiness-title" className="matrix-readiness">
-            <h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2>
+            <h2 id="readiness-title">ตอนนี้เปิดรับงานหรือยัง</h2>
             <p className="matrix-text">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
             <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
           </Tile>
         </div>
 
-        <footer className="site-footer matrix-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer matrix-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

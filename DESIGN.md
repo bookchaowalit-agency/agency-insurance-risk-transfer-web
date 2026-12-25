@@ -13,7 +13,7 @@
 หน้าแรก **นำด้วย risk matrix 3×3** (ไม่ใช่โครงหน้าเดียวกับอีก 11 vertical): matrix ใน hero เป็นทั้งภาพรวมและเมนูของหน้า แล้วเนื้อหาทุกชิ้นวางเป็นช่องบน grid เดียวกันด้านล่าง
 
 - แถว `EXPOSURE / CAPITAL / TRANSFER` (A/B/C) × คอลัมน์ 1–3; ช่องทแยง A3, B2, C1 เป็นสีชมพูเหมือน artifact เดิม
-- **Hero**: promise (h1), thesis, CTA, ป้ายยังไม่เปิดรับงาน + fit, ลิงก์ service page; ขวาเป็น `<nav aria-label="แผนผังหน้า">` 8 ช่องลิงก์ไปแต่ละส่วน + `EXPOSURE / CAPITAL / TRANSFER`, `DATA BEFORE STRUCTURE` และ caption
+- **Hero**: promise (h1), thesis, CTA, ป้ายยังไม่เปิดรับงาน + fit, ลิงก์ service page; ขวาเป็น `<nav aria-label="แผนผังหน้า">` 8 ช่องลิงก์ไปแต่ละส่วน + ตัวอย่างสมมติหนึ่งเรื่อง (รับไว้เอง / โอนออก / ต้องรู้ก่อน พร้อมข้อความว่าไม่ใช่คำแนะนำด้านประกัน) และ caption
 - **Board**: A1 สำหรับใคร (buyer) · A2 โจทย์ (problem, h2) · A3 offer + offerDetail (`#offer`) · B1 scope · B2 asset · B3 fit · C1–C2 ขั้นตอนทำงาน (FlowDiagram, `#flow`) · C3 readiness (`#readiness`) พร้อมลิงก์ portfolio
 - จอกว้าง: วางตาม grid มีป้ายแถวแนวตั้งด้านซ้าย; ≤900px เป็น 2 คอลัมน์; ≤650px เรียงคอลัมน์เดียวตามลำดับอ่าน (matrix ใน hero ยังเป็น 3×3)
 - CSS อยู่ใต้ `.matrix-page` ใน `app/globals.css` หน้า service ไม่เปลี่ยน
