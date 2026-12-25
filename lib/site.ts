@@ -18,7 +18,7 @@ export const site = {
   ],
   // Thai wording for the pages. `scope` above stays ASCII: the social card font has no Thai glyphs.
   "scopeLabels": [
-    "ที่ปรึกษาด้านประกัน",
+    "คำปรึกษาด้านประกัน",
     "การโอนความเสี่ยง",
     "พันธมิตรนายหน้า",
     "ข้อมูลสำหรับพิจารณารับประกัน"
