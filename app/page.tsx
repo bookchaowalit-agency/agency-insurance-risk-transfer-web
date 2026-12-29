@@ -86,15 +86,7 @@ export default function HomePage() {
           </div>
           <div className="matrix-hero-art">
             <MatrixNav />
-            <div className="matrix-sample">
-              <p><strong>ตัวอย่างสมมติ: น้ำท่วมโกดังสินค้า</strong></p>
-              <dl>
-                <div><dt>อาจรับไว้เอง</dt><dd>ความเสียหายเล็กน้อยที่ซ่อมได้จากงบประจำ</dd></div>
-                <div><dt>อาจโอนออก</dt><dd>ความเสียหายใหญ่ที่กระทบเงินสดของกิจการ</dd></div>
-                <div><dt>ต้องรู้ก่อน</dt><dd>ประวัติน้ำท่วม และมูลค่าสินค้าที่เก็บไว้</dd></div>
-              </dl>
-              <p className="matrix-sample-note">ไม่ใช่คำแนะนำด้านประกัน การตัดสินใจจริงต้องให้ผู้มีใบอนุญาตดู</p>
-            </div>
+            <p className="matrix-legend" aria-hidden="true"><strong>EXPOSURE / CAPITAL / TRANSFER</strong><span>DATA BEFORE STRUCTURE</span></p>
             <p className="artifact-caption"><LangText text={site.design.artifactCaption} /></p>
           </div>
         </section>
