@@ -3,7 +3,7 @@ import { pseoService } from '@/lib/pseo';
 import { ArrowLeftRight, Database, Package, ShieldAlert } from '@lucide/icons';
 
 // The service workflow as a moving diagram. The captions are the pSEO workflow steps, so both pages stay in sync.
-const names = ['Exposure', 'Data quality', 'Transfer options', 'Readiness pack'];
+const names = ['ความเสี่ยง', 'ตรวจข้อมูล', 'ทางเลือก', 'ชุดข้อมูล'];
 // Lucide icons (ISC), one per step
 const icons = [ShieldAlert, Database, ArrowLeftRight, Package];
 
